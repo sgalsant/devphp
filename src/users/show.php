@@ -1,8 +1,16 @@
 <?php
-require __DIR__ . '/../db.php'; require __DIR__ . '/../header.php';
+require __DIR__ . '/../db.php';
+require __DIR__ . '/../header.php';
 $id = (int)($_GET['id'] ?? 0);
-$stmt = $pdo->prepare("SELECT * FROM users WHERE id=:id"); $stmt->execute([':id'=>$id]);
-$user = $stmt->fetch(); if(!$user){ http_response_code(404); echo "<p class='error'>Usuario no encontrado</p>"; require __DIR__ . '/../footer.php'; exit; }
+$stmt = $pdo->prepare("SELECT * FROM users WHERE id=:id");
+$stmt->execute([':id' => $id]);
+$user = $stmt->fetch();
+if (!$user) {
+  http_response_code(404);
+  echo "<p class='error'>Usuario no encontrado</p>";
+  require __DIR__ . '/../footer.php';
+  exit;
+}
 ?>
 <h1>Detalle de usuario #<?= (int)$user['id'] ?></h1>
 <div class="card">

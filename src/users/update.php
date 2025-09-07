@@ -37,7 +37,6 @@ try {
 
     header('Location: /users/show.php?id=' . $id);
     exit;
-
 } catch (PDOException $e) {
     // 23000 = violación de restricción (p. ej. email UNIQUE)
     if ($e->getCode() === '23000') {

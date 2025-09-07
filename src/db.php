@@ -7,5 +7,10 @@ $options = [
   PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
   PDO::ATTR_EMULATE_PREPARES => false,
 ];
-try { $pdo = new PDO($dsn, $user, $pass, $options); }
-catch (Throwable $e) { http_response_code(500); echo "<h1>Error DB</h1><pre>".htmlspecialchars($e->getMessage())."</pre>"; exit; }
+try {
+  $pdo = new PDO($dsn, $user, $pass, $options);
+} catch (Throwable $e) {
+  http_response_code(500);
+  echo "<h1>Error DB</h1><pre>" . htmlspecialchars($e->getMessage()) . "</pre>";
+  exit;
+}
