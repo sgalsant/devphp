@@ -1,0 +1,35 @@
+{
+  "name": "Apache + PHP-FPM + MariaDB + phpMyAdmin",
+  "dockerComposeFile": [
+    "./docker-compose.yml"
+  ],
+  "service": "app",
+  "workspaceFolder": "/workspace",
+  "postCreateCommand": "php -v && composer --version || true",
+  "forwardPorts": [
+    8080,
+    8081
+  ],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-azuretools.vscode-docker",
+        "ms-vscode-remote.remote-containers",
+        "xdebug.php-pack",
+        "bmewburn.vscode-intelephense-client",
+        "xdebug.php-debug",
+        "wongjn.php-sniffer",
+        "junstyle.php-cs-fixer",
+        "getpsalm.psalm-vscode-plugin",
+        "MehediDracula.php-namespace-resolver"
+      ],
+      "settings": {
+        "php.validate.executablePath": "/usr/local/bin/php",
+        "intelephense.environment.phpVersion": "8.3",
+        "editor.formatOnSave": true,
+        "phpcs.standard": "PSR12",
+        "php-cs-fixer.executablePath": "${workspaceFolder}/vendor/bin/php-cs-fixer"
+      }
+    }
+  }
+}

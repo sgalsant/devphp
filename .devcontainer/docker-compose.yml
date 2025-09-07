@@ -1,0 +1,62 @@
+version: "3.9"
+
+services:
+  app:
+    container_name: php-dev-app
+    build:
+      context: .              # El contexto es la carpeta .devcontainer
+      dockerfile: Dockerfile  # Dockerfile está en .devcontainer/Dockerfile
+    volumes:
+      - ..:/workspace
+    networks:
+      - devnet
+
+  web:
+    container_name: php-dev-web
+    build:
+      context: ./web          # Carpeta .devcontainer/web
+      dockerfile: Dockerfile
+    depends_on:
+      - app
+    ports:
+      - "8080:80"
+    volumes:
+      - ..:/workspace
+    networks:
+      - devnet
+
+  db:
+    image: mariadb:11
+    container_name: php-dev-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: appdb
+      MYSQL_USER: appuser
+      MYSQL_PASSWORD: secret
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ../db/init:/docker-entrypoint-initdb.d:ro
+    networks:
+      - devnet
+
+  pma:
+    image: phpmyadmin:latest
+    container_name: php-dev-pma
+    depends_on:
+      - db
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      PMA_ABSOLUTE_URI: http://localhost:8081/
+    networks:
+      - devnet
+
+volumes:
+  db_data:
+
+networks:
+  devnet:
+    driver: bridge
